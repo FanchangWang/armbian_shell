@@ -1,0 +1,17 @@
+name: hongguo-api-go
+
+services:
+  hongguo-api-go:
+    container_name: hongguo-api-go
+    image: crpi-it3tzgkghykh2uda.cn-qingdao.personal.cr.aliyuncs.com/guyuexuan/hongguo-api-go:latest
+    environment:
+      - TZ=Asia/Shanghai
+      - BIND_HOST=0.0.0.0
+      - PORT=8000
+      - HG_DATA_DIR=/data
+    volumes:
+      - /opt/hongguo-api-go:/data
+    restart: unless-stopped
+    ports:
+      - "9009:8000"
+
